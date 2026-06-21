@@ -1,0 +1,50 @@
+@baseUrl = https://localhost:7001
+@token = tutaj_wklej_token
+
+### Rejestracja
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@test.pl",
+  "password": "test123"
+}
+
+### Logowanie
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@test.pl",
+  "password": "test123"
+}
+
+### Lista projektów
+GET {{baseUrl}}/api/projekty
+Authorization: Bearer {{token}}
+
+### Dodanie projektu
+POST {{baseUrl}}/api/projekty
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nazwa": "Projekt zaliczeniowy",
+  "opis": "Prosty projekt testowy do API"
+}
+
+### Lista zadań
+GET {{baseUrl}}/api/zadania
+Authorization: Bearer {{token}}
+
+### Dodanie zadania
+POST {{baseUrl}}/api/zadania
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tytul": "Przygotować endpointy CRUD",
+  "opis": "Zadanie przypisane do projektu",
+  "projektId": 1,
+  "assignedUserId": null
+}
